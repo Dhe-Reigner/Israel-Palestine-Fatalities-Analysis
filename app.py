@@ -1,0 +1,98 @@
+import streamlit as st
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+st.sidebar.title('Upload dataset')
+upload_file = st.sidebar.file_uploader('Choose CSV file',type='csv')
+
+if upload_file is not None:
+    df = pd.read_csv(upload_file)
+    no_event = len(df)
+
+    citizenship_counts = df['citizenship'].value_counts()
+    event_location_region =  df['event_location_region'].value_counts()
+    hostilities_counts =  df[df['took_part_in_the_hostilities']== 'Yes']['citizenship'].value_counts()
+    no_hostilities_counts =  df[df['took_part_in_the_hostilities']== 'No']['citizenship'].value_counts()
+    
+    st.sidebar.write("No of Events:", no_event)
+    
+    col1, col2 = st.sidebar.columns(2)
+    col3, col4 = st.sidebar.columns(2)
+    with col1:
+        st.subheader('citizenship_counts')
+        st.write(citizenship_counts)
+    
+    with col2:
+        st.subheader('event_location_region')
+        st.write(event_location_region)
+    
+    with col3:
+        st.subheader('hostilities_counts')
+        st.write(hostilities_counts)
+    
+    with col4:
+        st.subheader('no_hostilities_counts')
+        st.write(no_hostilities_counts)
+
+    weapons_counts = df['ammunition'].value_counts()
+    st.sidebar.write('Weapon Counts', weapons_counts)
+    
+    
+    # Data analysis
+    st.title("Israel Palestine Conflict Analysis")
+    st.write("Dataset Sample", df)
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.subheader("type of injuries")
+        type_of_injury = df['type_of_injury'].value_counts()
+        st.bar_chart(type_of_injury)
+    
+    with col2:
+        st.subheader("Gender counts")
+        gender_counts = df['gender'].value_counts()
+        st.bar_chart(gender_counts, color='#FF0000')
+    
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        st.subheader("Age Summary")
+        age = df['age'].describe()
+        st.write(age)
+    
+    with col2:
+        st.subheader("Event Location Region Count")
+        eventregion = df['event_location_region'].value_counts()
+        st.bar_chart(eventregion)
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        residencecountbyreg = df.groupby('event_location_region')['place_of_residence'].nunique()
+        st.subheader("Residence Percentage by Region")
+        fig, ax = plt.subplots()
+        ax.pie(residencecountbyreg, labels=residencecountbyreg.index, autopct='%1.1f%%')
+        st.pyplot(fig)
+    
+    with col2:
+        # Visualize the types of injuries using Matplotlib
+        st.subheader("Types of Injuries")
+        injury_counts = df['type_of_injury'].value_counts()
+        fig, ax = plt.subplots()
+        ax.pie(injury_counts, labels=injury_counts.index, autopct='%1.1f%%')
+        st.pyplot(fig)
+        
+    regionavgage = df.groupby('event_location_region')['age'].mean()
+    st.subheader("Avg Age by Region")
+    st.bar_chart(regionavgage)
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        IncidentcountbyNat = df.groupby('citizenship').size().reset_index(name='incident_count')
+        st.subheader('Incident Count by Nationality')
+        st.write(IncidentcountbyNat)
+    
+    with col2:
+        genderInc = df.groupby('gender').size().reset_index(name='incident_count')
+        st.subheader('Incident Count by Gender')
+        st.write(genderInc)
