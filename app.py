@@ -99,12 +99,12 @@ if upload_file is not None:
         st.write(genderInc)
     
     
-    import seaborn as sns
-    # Time -based analysis (events at specific times)
-    df['date_of_event'] = pd.to_datetime(df['date_of_event'])
-    df['year'] = df['date_of_event'].dt.year
-    df['month'] = df['date_of_event'].dt.month_name()
-    time_events = df.groupby(['year','month']).size().reset_index(name='date_of_event')
-    time_events['year_month'] = time_events['month'] + ' ' + time_events['year'].astype(str)
-    st.subheader('Time-Based Events')
-    st.line_chart(time_events.set_index('year_month')['incident_count'])
+    # import seaborn as sns
+    # # Time -based analysis (events at specific times)
+    # df['date_of_event'] = pd.to_datetime(df['date_of_event'])
+    # df['year'] = df['date_of_event'].dt.year
+    # df['month'] = df['date_of_event'].dt.month_name()
+    # time_events = df.groupby(['year','month']).size().reset_index(name='date_of_event')
+    # time_events['year_month'] = time_events['month'] + ' ' + time_events['year'].astype(str)
+    # st.subheader('Time-Based Events')
+    # st.line_chart(time_events.set_index('year_month')['incident_count'])
